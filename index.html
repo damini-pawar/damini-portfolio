@@ -2,281 +2,209 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Damini Pawar Portfolio</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Damini Pawar | Python and Full Stack Developer</title>
+<meta name="description" content="Portfolio of Damini Mahesh Pawar, MCA student in Nashik: projects, skills, internship and certifications.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-    scroll-behavior: smooth;
-}
+:root{--slate:#2b2f36;--ink:#eef0ff;--muted:#a9adcb;--blue:#7c6cff;--pink:#ff6ec7;--cyan:#38e1ff;--card:#171a35;--line:#2c3058;--grad:linear-gradient(100deg,var(--cyan),var(--blue),var(--pink))}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:Manrope,Arial,sans-serif;color:var(--ink);background:#0c0e22;line-height:1.65}
+h1,h2{font-family:'Space Grotesk',Arial,sans-serif;letter-spacing:-.02em;line-height:1.15}
+h2{font-size:2.4rem}
+h2::after{content:"";display:block;width:72px;height:5px;border-radius:5px;background:var(--grad);margin-top:10px}
+h3{font-size:1.1rem;line-height:1.4}
+a{color:var(--cyan)}
+a:focus-visible{outline:3px solid #6f9bea;outline-offset:3px}
+.wrap{max-width:1040px;margin:auto;padding:0 24px}
 
-body {
-    background: #000;
-    color: #fff;
-}
+nav{position:sticky;top:0;z-index:5;background:rgba(12,14,34,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:8px 24px;flex-wrap:wrap;padding-top:16px;padding-bottom:16px}
+nav a{color:#e4e8ee;text-decoration:none;font-size:.93rem}
+nav a:hover{color:var(--cyan)}
+nav .links{display:flex;gap:22px;flex-wrap:wrap}
 
-/* NAVBAR */
-nav {
-    display: flex;
-    justify-content: space-between;
-    padding: 20px 50px;
-    background: rgba(10,10,10,0.8);
-    position: sticky;
-    top: 0;
-    backdrop-filter: blur(10px);
-}
+header{color:#fff;background:radial-gradient(circle at 80% 30%,rgba(124,108,255,.35),transparent 45%),radial-gradient(circle at 10% 90%,rgba(56,225,255,.18),transparent 40%)}
+header .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;min-height:88vh;padding-top:48px;padding-bottom:48px}
+h1{font-size:clamp(2.8rem,7vw,5rem);margin-bottom:16px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-size:1.5rem;font-weight:700;color:#fff;min-height:2.6em}
+.role span{border-right:3px solid var(--pink);padding-right:4px}
+header p{color:#d5dbe4;max-width:52ch}
+.photo{justify-self:center;width:100%;max-width:370px;padding:6px;border-radius:999px 999px 24px 24px;background:var(--grad);box-shadow:0 0 80px rgba(124,108,255,.55);animation:float 6s ease-in-out infinite}
+header img{width:100%;display:block;aspect-ratio:4/5;object-fit:cover;object-position:50% 45%;border-radius:999px 999px 19px 19px}
+@keyframes float{50%{transform:translateY(-14px)}}
+.stats{display:flex;flex-wrap:wrap;gap:36px;margin-top:36px}
+.stats b{display:block;font:700 2rem 'Space Grotesk',Arial,sans-serif;color:var(--cyan)}
+.stats div{color:var(--muted);font-size:.9rem}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:11px 22px;border-radius:999px;font-weight:700;text-decoration:none;background:var(--grad);color:#0c0e22;transition:transform .2s,box-shadow .2s}
+.btn.alt{background:transparent;color:#fff;border:1.5px solid var(--line)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(124,108,255,.5)}
 
-nav h2 {
-    color: #4f46e5;
-}
+section{padding:72px 0}
+section.tint{background:#10132b}
+section h2{margin-bottom:28px}
+.lead{font-size:1.2rem;max-width:66ch}
+.row{display:grid;grid-template-columns:220px 1fr;gap:12px 32px;padding:24px 0;border-top:1px solid var(--line)}
+.row p,.row ul{color:var(--muted);max-width:68ch}
+.row ul{padding-left:18px}
+.row ul.chips{padding-left:0}
+.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none}
+.chips li{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 18px;font-weight:500;color:var(--ink);transition:.2s}
+.chips li:hover{border-color:var(--cyan);box-shadow:0 0 18px rgba(56,225,255,.35)}
 
-nav a {
-    color: #ccc;
-    margin-left: 20px;
-    text-decoration: none;
-}
+#projects .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:24px}
+#projects h2{grid-column:1/-1;margin:0 0 8px}
+#projects .row{display:flex;flex-direction:column;gap:14px;padding:28px;border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:18px;background:var(--card);transition:transform .25s,box-shadow .25s}
+#projects .row:nth-of-type(1){border-top-color:var(--cyan)}
+#projects .row:nth-of-type(3){border-top-color:var(--pink)}
+#projects .row:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(124,108,255,.3)}
+#projects h3{font-size:1.35rem}
+#projects strong{display:block;margin-top:14px;color:var(--cyan);font-size:.85rem}
 
-nav a:hover {
-    color: #4f46e5;
-}
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+figure{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .25s}
+figure:hover{transform:translateY(-6px)}
+figure img{display:block;width:100%;aspect-ratio:1080/764;object-fit:cover;object-position:50% 46%}
+figcaption{padding:16px 20px}
+figcaption p{color:var(--muted);font-size:.93rem}
 
-/* HERO */
-.hero {
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    height: 90vh;
-    animation: fadeIn 2s;
-}
+footer{background:radial-gradient(circle at 50% 0,rgba(124,108,255,.35),#0c0e22 70%);color:#d5dbe4;padding:64px 0 32px;text-align:center}
+footer .actions{justify-content:center}
+footer h2::after{margin-inline:auto}
+footer small{display:block;margin-top:40px}
 
-.hero img {
-    width: 250px;
-    border-radius: 50%;
-    border: 4px solid #4f46e5;
-}
+.js section .wrap{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.js section .wrap.show{opacity:1;transform:none}
 
-.hero-text h1 {
-    font-size: 42px;
+@media(max-width:720px){
+ nav{position:static}
+ header .wrap{grid-template-columns:1fr;min-height:0;gap:40px;padding-top:32px}
+ .row{grid-template-columns:1fr}
+ section{padding:52px 0}
 }
-
-.hero-text span {
-    color: #4f46e5;
-}
-
-.btn {
-    display: inline-block;
-    margin-top: 20px;
-    padding: 10px 20px;
-    background: #4f46e5;
-    color: white;
-    border-radius: 5px;
-    text-decoration: none;
-}
-
-/* SECTION */
-section {
-    padding: 60px;
-    animation: fadeUp 1.5s;
-}
-
-h2 {
-    text-align: center;
-    margin-bottom: 30px;
-    color: #4f46e5;
-}
-
-.card {
-    background: rgba(255,255,255,0.05);
-    padding: 20px;
-    margin: 15px auto;
-    max-width: 800px;
-    border-radius: 10px;
-    backdrop-filter: blur(10px);
-}
-
-/* SKILLS */
-.skill {
-    margin: 10px 0;
-}
-
-.bar {
-    height: 8px;
-    background: #222;
-    border-radius: 5px;
-}
-
-.fill {
-    height: 8px;
-    background: #4f46e5;
-    border-radius: 5px;
-}
-
-/* CERTIFICATE IMAGE */
-.cert-img {
-    width: 10%;
-    border-radius: 10px;
-    margin-top: 5px;
-}
-
-/* ANIMATION */
-@keyframes fadeIn {
-    from {opacity:0;}
-    to {opacity:1;}
-}
-
-@keyframes fadeUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* FOOTER */
-footer {
-    text-align: center;
-    padding: 20px;
-    color: #777;
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .photo{animation:none}
+ .js section .wrap{opacity:1;transform:none;transition:none}
 }
 </style>
 </head>
-
 <body>
 
-<!-- NAV -->
-<nav>
-    <h2>Damini</h2>
-    <div>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#internship">Internship</a>
-        <a href="#projects">Projects</a>
-        <a href="#certificates">Certificates</a>
-        <a href="#contact">Contact</a>
-    </div>
-</nav>
+<nav><div class="wrap">
+ <a href="#top"><strong>Damini Pawar</strong></a>
+ <div class="links">
+  <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a>
+ </div>
+</div></nav>
 
-<!-- HERO -->
-<div class="hero">
-    <div class="hero-text">
-        <h1>Hello, I'm <span>Damini Pawar</span></h1>
-        <p>MCA Student | Data Analytics | Full Stack Developer</p>
-        <a href="daminipawar_resume.pdf" class="btn" download>Download Resume</a>
-    </div>
-    <img src="pic.jpeg">
-</div>
+<header id="top"><div class="wrap">
+ <div class="text">
+  <h1>Damini Mahesh Pawar</h1>
+  <div class="role"><span id="role">Python Developer</span></div>
+  <p>MCA student from Nashik. I build practical web applications with Python, Flask and SQL.</p>
+  <div class="actions">
+   <a class="btn" href="daminipawar_resume.pdf" download>Download resume</a>
+   <a class="btn alt" href="#projects">View projects</a>
+  </div>
+  <div class="stats"><div><b>8.50</b>CGPA, MCA Sem 2</div><div><b>84%</b>NPTEL Java, Elite</div><div><b>2</b>months internship</div></div>
+ </div>
+ <div class="photo"><img src="pic.jpeg" alt="Damini Pawar"></div>
+</div></header>
 
-<!-- ABOUT -->
-<section id="about">
-    <h2>Career Objective</h2>
-    <div class="card">
-        A motivated MCA student with strong interest in Data Analytics and SQL database management.
-        Seeking opportunity to apply analytical and technical skills in real-world projects.
-    </div>
-</section>
+<main>
+<section id="about"><div class="wrap">
+ <h2>About me</h2>
+ <p class="lead">I am a motivated MCA student with knowledge of Python, SQL and data structures, looking for an entry-level opportunity in the IT industry. I want to apply my problem-solving skills, learn new technologies and contribute to a growing team.</p>
+ <div class="row" style="margin-top:36px">
+  <h3>Master of Computer Applications</h3>
+  <p>MET Bhujbal Knowledge City, Nashik (pursuing). CGPA: 7.86 in Sem 1, 8.50 in Sem 2.</p>
+ </div>
+ <div class="row">
+  <h3>Bachelor of Computer Applications</h3>
+  <p>KTHM College, Nashik, 2025. Grade: B+.</p>
+ </div>
+</div></section>
 
-<!-- SKILLS -->
-<section id="skills">
-    <h2>Skills</h2>
-    <div class="card">
-        <div class="skill">C++
-            <div class="bar"><div class="fill" style="width:80%"></div></div>
-        </div>
-        <div class="skill">Python
-            <div class="bar"><div class="fill" style="width:85%"></div></div>
-        </div>
-        <div class="skill">SQL
-            <div class="bar"><div class="fill" style="width:75%"></div></div>
-        </div>
-        <div class="skill">Power BI
-            <div class="bar"><div class="fill" style="width:70%"></div></div>
-        </div>
-    </div>
-</section>
+<section id="skills" class="tint"><div class="wrap">
+ <h2>Skills</h2>
+ <div class="row"><h3>Languages</h3><ul class="chips"><li>Python</li><li>C++</li><li>Java</li></ul></div>
+ <div class="row"><h3>Web</h3><ul class="chips"><li>Flask</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Bootstrap</li><li>PHP</li></ul></div>
+ <div class="row"><h3>Data</h3><ul class="chips"><li>SQL</li><li>MySQL</li><li>Power BI</li></ul></div>
+</div></section>
 
-<!-- INTERNSHIP -->
-<section id="internship">
-    <h2>Internship</h2>
-    <div class="card">
-        <b>Deep Learning & Full Stack Developer Intern</b><br><br>
-        - Working on real-time projects<br>
-        - Learning frontend & backend integration<br>
-        - Exploring deep learning concepts
-    </div>
-</section>
+<section id="projects"><div class="wrap">
+ <h2>Projects</h2>
+ <div class="row">
+  <div><h3>FoodHub</h3><p>In progress</p></div>
+  <div><p>A QR-based restaurant management system. Owners manage menus and tables, customers scan a table QR code to order, and kitchen and billing screens track each order.</p><p><strong>Python, Flask, JavaScript, Bootstrap, JSON storage</strong></p></div>
+ </div>
+ <div class="row">
+  <h3>Scam Shield India</h3>
+  <div><p>A cyber fraud awareness and scam reporting platform with CRUD operations, API integration and responsive pages for public reporting.</p><p><strong>Python, Flask, HTML, CSS, SQL</strong></p></div>
+ </div>
+ <div class="row">
+  <h3>Smart Home Care</h3>
+  <div><p>A web application to manage home services in one place, reducing manual effort with a user-friendly interface.</p><p><strong>PHP, MySQL, HTML, CSS</strong></p></div>
+ </div>
+</div></section>
 
-<!-- PROJECT -->
-<section id="projects">
-    <h2>Project</h2>
-    <div class="card">
-        <b>Smart Home Care</b><br>
-        html/css + php + MySQL<br>
-        Smart Home Care System is a web-based application developed to manage home services efficiently. The main objective of this project is to reduce manual effort and improve convenience in handling daily home-related activities.The system provides a user-friendly interface for managing services in one place. This project was developed using 
-        PHP for backend development, MySQL for database management, and HTML and CSS for designing the frontend. Through this project, I gained practical knowledge of full stack development, including frontend design, backend 
-l      ogic, and database integration.
-    </div>
-</section>
+<section id="experience" class="tint"><div class="wrap">
+ <h2>Internship and training</h2>
+ <div class="row">
+  <div><h3>AI Leela</h3><p>2 months</p></div>
+  <div><h3>Deep Learning and Full Stack Development Intern</h3><ul><li>Built and trained basic deep learning models in Python</li><li>Developed full stack applications with HTML, CSS, JavaScript and backend frameworks</li><li>Connected ML models to web interfaces</li></ul></div>
+ </div>
+ <div class="row">
+  <h3>TNS Technical Training</h3>
+  <p>Practical training in programming concepts, along with communication and interview skills.</p>
+ </div>
+</div></section>
 
-<!-- CERTIFICATES -->
-<section id="certificates">
-    <h2>Certificates</h2>
+<section id="certificates"><div class="wrap">
+ <h2>Certificates</h2>
+ <div class="certs">
+  <figure>
+   <a href="NPTEL.png" target="_blank"><img src="NPTEL.png" alt="NPTEL Programming in Java certificate"></a>
+   <figcaption><h3>Programming in Java</h3><p>NPTEL, IIT Kharagpur. Jan–Apr 2026, 12 weeks. Elite, 84%.</p></figcaption>
+  </figure>
+  <figure>
+   <a href="certificate.jpeg" target="_blank"><img src="certificate.jpeg" alt="C++ training certificate"></a>
+   <figcaption><h3>C++ Training</h3><p>Spoken Tutorial, IIT Bombay and EduPyramids. 27 December 2025, 85%.</p></figcaption>
+  </figure>
+ </div>
+ <p style="margin-top:24px">Also completed: Java Programming, IIT Bombay (Spoken Tutorial).</p>
+</div></section>
+</main>
 
-    <div class="card">
-        <h3>C++ Training Certification</h3>
-        <p><strong>Organization:</strong> IIT Bombay (Spoken Tutorial) & EduPyramids</p>
-        <p><strong>Institute:</strong> MET Bhujbal Knowledge City</p>
-        <p><strong>Score:</strong> 85%</p>
-        <p><strong>Date:</strong> 27 December 2025</p>
+<footer id="contact"><div class="wrap">
+ <h2>Let’s connect</h2>
+ <p>I am open to entry-level roles and internships.</p>
+ <div class="actions">
+  <a class="btn" href="mailto:damini.mpawar@gmail.com">damini.mpawar@gmail.com</a>
+  <a class="btn alt" href="tel:+919604341453">+91 96043 41453</a>
+  <a class="btn alt" href="https://github.com/damini-pawar">GitHub</a>
+  <a class="btn alt" href="https://www.linkedin.com/in/damini-pawar-5a6586319">LinkedIn</a>
+ </div>
+ <small>© 2026 Damini Pawar</small>
+</div></footer>
 
-        <p>
-            Successfully completed C++ training and passed the online exam conducted by IIT Bombay.
-        </p>
-
-        <img src="./certificate.jpeg" class="cert-img">
-
-        <br>
-        <a class="btn" href="./certificate.jpeg" target="_blank">View Certificate</a>
-    </div>
-    <div class="card">
-        <h3>Programming in Java – NPTEL</h3>
-        <p><strong>Duration:</strong> 12 Week Online Course</p>
-        <p><strong>Score:</strong> 84%</p>
-
-        <ul>
-            <li>Learned Core Java and OOP Concepts</li>
-            <li>Worked with Exception Handling and Collections Framework</li>
-            <li>Understood Multithreading and Java Programming Fundamentals</li>
-            <li>Improved problem-solving skills through assignments and exams</li>
-        </ul>
-        <img src="./NPTEL.png" class="cert-img">
-
-        <br>
-        <a class="btn" href="./NPTEL.png" target="_blank">View Certificate</a>
-    </div>
-
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-    <h2>Contact</h2>
-    <div class="card">
-        📞 9604341453 <br>
-        📧 damini.mpawar@gmail.com <br><br>
-        <a class="btn" href="https://github.com/damini-pawar">GitHub</a>
-        <a class="btn" href="https://www.linkedin.com/in/damini-pawar-5a6586319">LinkedIn</a>
-    </div>
-</section>
-
-<footer>
-    © 2026 Damini Pawar
-</footer>
-
+<script>
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!still){
+ const el=document.getElementById('role'),r=['Python Developer','Full Stack Developer','MCA Student'];
+ let i=0,n=r[0].length,d=-1;
+ (function type(){n+=d;el.textContent=r[i].slice(0,n);let t=d>0?90:45;
+  if(n===0){d=1;i=(i+1)%r.length}else if(n===r[i].length){d=-1;t=1800}
+  setTimeout(type,t)})();
+}
+if('IntersectionObserver' in window){
+ document.documentElement.classList.add('js');
+ const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');o.unobserve(e.target)}}));
+ document.querySelectorAll('section .wrap').forEach(w=>o.observe(w));
+}
+</script>
 </body>
 </html>
